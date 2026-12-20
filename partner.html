@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusCode Partner Platform — Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#090909;color:#f4f4f5}
+:root{--p:#7566ff;--g:#8bcf19;--card:#141418;--line:#26262e;--mut:#a1a1aa}
+a{color:inherit}.app{display:flex;min-height:100vh}
+aside{width:240px;flex:0 0 240px;background:#0e0e12;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--g)}.sub{color:var(--mut);font-size:12px;margin:4px 0 18px}
+.sponsor{background:linear-gradient(135deg,#241f5e,#141418);border:1px solid #3b3480;border-radius:14px;padding:14px;margin-bottom:18px}
+.sponsor b{font-size:18px}.pill{display:inline-block;background:var(--g);color:#111;font-weight:800;font-size:11px;padding:3px 8px;border-radius:99px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#d4d4d8;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+nav button.active,nav button:hover{background:#1e1b3d;color:#fff}
+main{flex:1;padding:26px;max-width:1280px;margin:auto;width:100%}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:30px}h2{margin:26px 0 12px}h3{margin:0 0 8px}.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat{font-size:32px;font-weight:900}.stat+p{color:var(--mut);margin:4px 0}
+.bar{height:10px;background:#26262e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--g))}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut)}
+.tag{padding:3px 8px;border-radius:99px;background:#241f5e;color:#c7c2ff;font-size:12px;font-weight:700}.tag.g{background:#223a08;color:#b7e77a}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.pipe .card{text-align:center}
+.search{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111;color:#fff;margin:12px 0}
+section{display:none}section.on{display:block}
+.btn{background:var(--p);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer}
+@media(max-width:800px){aside{width:76px;flex-basis:76px;padding:14px 8px}.logo,.sub,.sponsor,nav button span{display:none}nav button{text-align:center;font-size:18px}main{padding:16px}h1{font-size:24px}table{display:block;overflow:auto}}
+</style></head><body>
+<div class="app">
+<aside>
+<div class="logo">Campus<span>Code</span></div><div class="sub">PARTNER PLATFORM • PREVIEW</div>
+<div class="sponsor"><span class="pill">OFFICIAL PARTNER</span><br><br><b>Adaption</b><div class="mut">Q1 2027 • Example sponsor</div></div>
+<nav id="nav"></nav>
+</aside>
+<main>
+<div class="top"><div><h1 id="title">Partner Dashboard</h1><div class="mut">Mock preview data • Adaption example • Not live student data</div></div><button class="btn">Sponsor Next Event</button></div>
+
+<section data-page="Dashboard" class="on">
+<div class="grid" id="stats"></div>
+<h2>Events you are sponsoring</h2><div class="grid" id="events"></div>
+<h2>Round movement</h2><div class="pipe" id="pipe"></div>
+<h2>Registrations growth</h2><div class="card"><div id="chart"></div></div>
+</section>
+
+<section data-page="Students & Teams">
+<input class="search" id="q" placeholder="Search team, student, college, tech stack...">
+<table><thead><tr><th>Team</th><th>Leader</th><th>College</th><th>Members</th><th>Tech</th><th>Round</th><th>Status</th></tr></thead><tbody id="teams"></tbody></table>
+<p class="mut">Student email/phone shown only with student consent in live version.</p>
+</section>
+
+<section data-page="Rounds"><h2>Round pipeline</h2><div class="pipe" id="pipe2"></div>
+<div class="grid" id="roundCards"></div></section>
+
+<section data-page="Submissions"><div class="grid" id="projects"></div></section>
+
+<section data-page="My Track">
+<div class="card"><span class="pill">BEST USE OF ADAPTION</span><h2>₹25,000 Prize Track</h2><p class="mut">Criteria: Adaption used in core product • Working demo • Clear impact</p>
+<div class="bar"><i style="width:72%"></i></div><p>432 / 600 teams entered your track</p></div>
+<h2>Track entries</h2><table><thead><tr><th>Team</th><th>Project</th><th>Adaption use</th><th>Score</th><th>Action</th></tr></thead><tbody id="track"></tbody></table>
+</section>
+
+<section data-page="Leaderboard"><table><thead><tr><th>Rank</th><th>Team</th><th>Project</th><th>Round</th><th>Score</th></tr></thead><tbody id="board"></tbody></table></section>
+
+<section data-page="Credits">
+<div class="grid">
+<div class="card"><div class="stat">3,000</div><p>Expected signups</p></div>
+<div class="card"><div class="stat">2,184</div><p>Referral signups</p><div class="bar"><i style="width:73%"></i></div></div>
+<div class="card"><div class="stat">$500</div><p>Participant credits</p></div>
+<div class="card"><div class="stat">$1,000</div><p>Winner credits</p></div></div>
+<h2>Redemptions</h2><table><thead><tr><th>Team</th><th>Credits claimed</th><th>Status</th></tr></thead><tbody id="credits"></tbody></table>
+</section>
+
+<section data-page="Workshop & Swag">
+<div class="grid">
+<div class="card"><h3>🎤 Adaption Workshop</h3><p class="mut">Live session • Attendance 1,240 • Recording available</p><div class="bar"><i style="width:82%"></i></div></div>
+<div class="card"><h3>🎁 Swag Tracker</h3><p>VIP kits: 2 ordered<br>Winner kits: pending winners<br>Participant kits: late Jan</p></div>
+<div class="card"><h3>📸 Social Proof</h3><p>Partner poster ✓<br>Event page logo ✓<br>Instagram reel ✓<br>Stage branding: Feb event</p></div></div>
+</section>
+
+<section data-page="Profile & Billing">
+<div class="grid">
+<div class="card"><h3>Adaption Profile</h3><p class="mut">Official Partner Q1 2027<br>Logo, about, referral link, offers</p><button class="btn">Edit Profile</button></div>
+<div class="card"><h3>MoU</h3><p>Q1 2027 MoU signed ✓<br>Valid till Mar 2027</p><button class="btn">Download MoU</button></div>
+<div class="card"><h3>Invoice / Payment</h3><p>₹25,000 prize pool<br>Status: <span class="tag g">Confirmed</span></p></div>
+<div class="card"><h3>Support</h3><p class="mut">Direct CampusCode partner support</p><button class="btn">Chat Support</button></div></div>
+<h2>Next events</h2><div class="grid" id="next"></div>
+</section>
+
+</main></div>
+<script>
+const pages=[["🏠","Dashboard"],["👥","Students & Teams"],["🔁","Rounds"],["🚀","Submissions"],["🏆","My Track"],["📊","Leaderboard"],["💳","Credits"],["🎤","Workshop & Swag"],["⚙️","Profile & Billing"]];
+const nav=document.getElementById('nav');
+pages.forEach(([icon,name],i)=>{let b=document.createElement('button');b.innerHTML=icon+' <span>'+name+'</span>';if(!i)b.className='active';
+b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.dataset.page===name));
+document.getElementById('title').textContent=name==='Dashboard'?'Partner Dashboard':name;window.scrollTo(0,0)};nav.appendChild(b)});
+
+const stats=[[1104,"Registered students"],[645,"Teams"],[383,"Colleges"],[2184,"Adaption signups"],["₹25,000","Prize pool"],["72%","Track entry rate"]];
+document.getElementById('stats').innerHTML=stats.map(s=>`<div class="card"><div class="stat">${s[0]}</div><p>${s[1]}</p></div>`).join('');
+
+const events=[["OpenVerse '26","24 Dec – 2 Jan • Online","1,104 students • 645 teams","LIVE"],
+["CodeNeuraX Hackathon","Feb 2027 • Online","3,000 expected • Adaption track","UPCOMING"],
+["Q1 Event 3","Mar 2027","Planning","DRAFT"],["Q1 Event 4","Mar 2027","Planning","DRAFT"]];
+document.getElementById('events').innerHTML=events.map(e=>`<div class="card"><span class="tag g">${e[3]}</span><h3 style="margin-top:10px">${e[0]}</h3><p class="mut">${e[1]}<br>${e[2]}</p></div>`).join('');
+document.getElementById('next').innerHTML=events.slice(1).map(e=>`<div class="card"><h3>${e[0]}</h3><p class="mut">${e[1]}</p><button class="btn">Sponsor Again</button></div>`).join('');
+
+const rounds=[["Registered",645],["Round 1 Idea",520],["Round 2 PPT",180],["Round 3 Demo",40],["Winners",3]];
+const pipeHTML=rounds.map(r=>`<div class="card"><div class="stat">${r[1]}</div><p>${r[0]}</p><div class="bar"><i style="width:${r[1]/645*100}%"></i></div></div>`).join('');
+pipe.innerHTML=pipeHTML;pipe2.innerHTML=pipeHTML;
+roundCards.innerHTML=rounds.slice(1).map(r=>`<div class="card"><h3>${r[0]}</h3><p class="mut">${r[1]} teams • View teams, submissions & scores</p></div>`).join('');
+
+chart.innerHTML=[120,280,475,730,920,1104].map((v,i)=>`<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><span class="mut" style="width:50px">Day ${i+1}</span><div class="bar" style="flex:1"><i style="width:${v/11.04}%"></i></div><b>${v}</b></div>`).join('');
+
+const teamsData=[["NEXORA","Aarav S","VIT Vellore",4,"React • Adaption","R3","Selected"],["ByteForce","Priya K","SRM Chennai",3,"Next.js • AI","R2","Selected"],
+["Tech Titans","Rohan M","BIHER Chennai",5,"MERN","R2","In review"],["SoloSpark","Ananya R","JNTU Hyderabad",2,"Python • ML","R1","Submitted"],
+["CodeKadai","Vikram T","Anna University",4,"Flutter","R3","Selected"],["PixelForge","Sneha D","PSG Coimbatore",3,"React • Adaption","R2","Selected"]];
+function renderTeams(f=''){teams.innerHTML=teamsData.filter(t=>t.join(' ').toLowerCase().includes(f.toLowerCase()))
+.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td><td><span class="tag">${t[5]}</span></td><td><span class="tag g">${t[6]}</span></td></tr>`).join('')}
+renderTeams();q.oninput=e=>renderTeams(e.target.value);
+
+projects.innerHTML=teamsData.map((t,i)=>`<div class="card"><span class="tag">${t[5]}</span><h3 style="margin-top:10px">${["AI Study Copilot","Smart Attendance","Campus Lost & Found","Health Triage Bot","Local Shop Billing","Design Review AI"][i]}</h3><p class="mut">Team ${t[0]} • ${t[4]}</p><p>GitHub ↗ &nbsp; Live Demo ↗ &nbsp; Video ↗</p><b>Score ${92-i*3}/100</b></div>`).join('');
+track.innerHTML=teamsData.slice(0,4).map((t,i)=>`<tr><td><b>${t[0]}</b></td><td>Project ${i+1}</td><td>Core workflow</td><td>${94-i*2}</td><td><button class="btn">Shortlist</button></td></tr>`).join('');
+board.innerHTML=teamsData.map((t,i)=>`<tr><td>#${i+1}</td><td><b>${t[0]}</b></td><td>Project ${i+1}</td><td>${t[5]}</td><td><b>${96-i*3}</b></td></tr>`).join('');
+credits.innerHTML=teamsData.slice(0,4).map(t=>`<tr><td>${t[0]}</td><td>$500 claimed</td><td><span class="tag g">Active</span></td></tr>`).join('');
+</script></body></html>
