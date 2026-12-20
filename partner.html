@@ -1,125 +1,335 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CampusCode Partner Platform — Preview</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner Dashboard | CampusCode</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#090909;color:#f4f4f5}
-:root{--p:#7566ff;--g:#8bcf19;--card:#141418;--line:#26262e;--mut:#a1a1aa}
-a{color:inherit}.app{display:flex;min-height:100vh}
-aside{width:240px;flex:0 0 240px;background:#0e0e12;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{font-weight:900;font-size:22px}.logo span{color:var(--g)}.sub{color:var(--mut);font-size:12px;margin:4px 0 18px}
-.sponsor{background:linear-gradient(135deg,#241f5e,#141418);border:1px solid #3b3480;border-radius:14px;padding:14px;margin-bottom:18px}
-.sponsor b{font-size:18px}.pill{display:inline-block;background:var(--g);color:#111;font-weight:800;font-size:11px;padding:3px 8px;border-radius:99px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#d4d4d8;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:14px}
-nav button.active,nav button:hover{background:#1e1b3d;color:#fff}
-main{flex:1;padding:26px;max-width:1280px;margin:auto;width:100%}
-.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-h1{margin:0;font-size:30px}h2{margin:26px 0 12px}h3{margin:0 0 8px}.mut{color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stat{font-size:32px;font-weight:900}.stat+p{color:var(--mut);margin:4px 0}
-.bar{height:10px;background:#26262e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--g))}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut)}
-.tag{padding:3px 8px;border-radius:99px;background:#241f5e;color:#c7c2ff;font-size:12px;font-weight:700}.tag.g{background:#223a08;color:#b7e77a}
-.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.pipe .card{text-align:center}
-.search{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111;color:#fff;margin:12px 0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f5f7fa;color:#1f2937;font-size:14px;line-height:1.45}
+a{color:#1c4980;text-decoration:none}
+:root{--blue:#1c4980;--blue2:#2563eb;--line:#e2e8f0;--mut:#64748b;--bg:#f5f7fa}
+/* Top bar */
+.topbar{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 20px;position:sticky;top:0;z-index:20}
+.brand{font-size:18px;font-weight:700;color:var(--blue);letter-spacing:-.2px;white-space:nowrap}
+.brand span{color:#f97316}
+.brand small{display:block;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:.08em}
+.topsearch{flex:1;max-width:420px}
+.topsearch input{width:100%;height:36px;border:1px solid var(--line);border-radius:6px;padding:0 12px;font-size:13px;background:#f8fafc;outline:none}
+.topsearch input:focus{border-color:var(--blue2);background:#fff}
+.topright{margin-left:auto;display:flex;align-items:center;gap:16px;color:var(--mut);font-size:13px;white-space:nowrap}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
+.who b{color:#1f2937;display:block;font-size:13px;line-height:1.2}
+.who span{font-size:12px}
+/* Layout */
+.layout{display:flex;max-width:1440px;margin:0 auto}
+aside{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid var(--line);min-height:calc(100vh - 56px);padding:16px 10px}
+.org{padding:6px 10px 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.org b{font-size:15px}
+.org div{color:var(--mut);font-size:12px;margin-top:2px}
+.badge{display:inline-block;background:#e8eff7;color:var(--blue);font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-top:8px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#334155;padding:9px 10px;border-radius:6px;cursor:pointer;font-size:13.5px;font-family:inherit}
+nav button svg{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:#f1f5f9}
+nav button.active{background:#e8eff7;color:var(--blue);font-weight:600}
+main{flex:1;padding:22px 26px 40px;min-width:0}
+.crumb{color:var(--mut);font-size:12px;margin-bottom:6px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0;font-size:21px;font-weight:650;color:#111827}
+.sub{color:var(--mut);font-size:13px;margin-top:3px}
+h2{font-size:15px;font-weight:650;margin:24px 0 10px;color:#111827}
+h3{font-size:14px;font-weight:600;margin:0 0 6px}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);padding:8px 14px;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#163a66}
+.btn.light{background:#fff;color:var(--blue)}
+.btn.small{padding:5px 10px;font-size:12px}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:6px;padding:9px 12px;font-size:12.5px;margin-bottom:16px}
+/* Cards + stats */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+.stat-label{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.stat{font-size:26px;font-weight:700;color:#111827;margin:4px 0 2px}
+.delta{font-size:12px;color:#15803d}
+.delta span{color:var(--mut)}
+.mut{color:var(--mut)}
+/* Tables */
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid #eef2f7;font-size:13.5px;vertical-align:middle}
+th{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:#f8fafc}
+tbody tr:hover{background:#f8fafc}
+tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.pill.green{background:#dcfce7;color:#166534}
+.pill.blue{background:#dbeafe;color:#1e40af}
+.pill.grey{background:#f1f5f9;color:#475569}
+.pill.amber{background:#fef3c7;color:#92400e}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input,.toolbar select{height:36px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:13px;background:#fff;font-family:inherit}
+.toolbar input{flex:1;min-width:200px}
+/* Pipeline + bars */
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pipe>div{padding:16px;border-right:1px solid #eef2f7}
+.pipe>div:last-child{border-right:0}
+.pipe .n{font-size:22px;font-weight:700}
+.pipe .l{color:var(--mut);font-size:12.5px;margin:2px 0 10px}
+.bar{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue2);border-radius:99px}
+.chartrow{display:flex;gap:12px;align-items:center;margin:10px 0;font-size:13px}
+.chartrow .d{width:52px;color:var(--mut)}
+.chartrow .bar{flex:1;height:14px;border-radius:3px;background:#eef2f7}
+.chartrow .bar i{border-radius:3px}
 section{display:none}section.on{display:block}
-.btn{background:var(--p);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer}
-@media(max-width:800px){aside{width:76px;flex-basis:76px;padding:14px 8px}.logo,.sub,.sponsor,nav button span{display:none}nav button{text-align:center;font-size:18px}main{padding:16px}h1{font-size:24px}table{display:block;overflow:auto}}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef2f7;font-size:13.5px}
+.kv:last-child{border-bottom:0}
+footer{color:var(--mut);font-size:12px;margin-top:30px}
+@media(max-width:860px){
+  .topsearch,.who{display:none}
+  .layout{flex-direction:column}
+  aside{width:100%;flex:none;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  .org{display:none}
+  nav{display:flex;overflow-x:auto;gap:4px}
+  nav button{width:auto;white-space:nowrap;padding:8px 10px}
+  main{padding:16px 14px 32px}
+  .pipe>div{border-bottom:1px solid #eef2f7}
+}
 </style></head><body>
-<div class="app">
+
+<header class="topbar">
+  <div class="brand">Campus<span>Code</span><small>PARTNER DASHBOARD</small></div>
+  <div class="topsearch"><input placeholder="Search events, teams, students..."></div>
+  <div class="topright">
+    <span>Help</span><span>Notifications</span>
+    <div class="who"><b>Adaption</b><span>Official Partner</span></div>
+    <div class="avatar">A</div>
+  </div>
+</header>
+
+<div class="layout">
 <aside>
-<div class="logo">Campus<span>Code</span></div><div class="sub">PARTNER PLATFORM • PREVIEW</div>
-<div class="sponsor"><span class="pill">OFFICIAL PARTNER</span><br><br><b>Adaption</b><div class="mut">Q1 2027 • Example sponsor</div></div>
-<nav id="nav"></nav>
+  <div class="org"><b>Adaption</b><div>Q1 2027 &middot; Example sponsor</div><span class="badge">Official Partner</span></div>
+  <nav id="nav"></nav>
 </aside>
+
 <main>
-<div class="top"><div><h1 id="title">Partner Dashboard</h1><div class="mut">Mock preview data • Adaption example • Not live student data</div></div><button class="btn">Sponsor Next Event</button></div>
+  <div class="crumb">Home / Partner Dashboard</div>
+  <div class="head">
+    <div><h1 id="title">Overview</h1><div class="sub">Track your sponsored events, registrations and round progress.</div></div>
+    <button class="btn">Sponsor Next Event</button>
+  </div>
+  <div class="note">Preview with sample data for demonstration. Student contact details are shown only with student consent in the live version.</div>
 
-<section data-page="Dashboard" class="on">
-<div class="grid" id="stats"></div>
-<h2>Events you are sponsoring</h2><div class="grid" id="events"></div>
-<h2>Round movement</h2><div class="pipe" id="pipe"></div>
-<h2>Registrations growth</h2><div class="card"><div id="chart"></div></div>
-</section>
+  <section data-page="Overview" class="on">
+    <div class="stats" id="stats"></div>
 
-<section data-page="Students & Teams">
-<input class="search" id="q" placeholder="Search team, student, college, tech stack...">
-<table><thead><tr><th>Team</th><th>Leader</th><th>College</th><th>Members</th><th>Tech</th><th>Round</th><th>Status</th></tr></thead><tbody id="teams"></tbody></table>
-<p class="mut">Student email/phone shown only with student consent in live version.</p>
-</section>
+    <h2>Events you are sponsoring</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Event</th><th>Schedule</th><th>Mode</th><th>Registrations</th><th>Teams</th><th>Your role</th><th>Status</th></tr></thead>
+      <tbody id="events"></tbody>
+    </table></div>
 
-<section data-page="Rounds"><h2>Round pipeline</h2><div class="pipe" id="pipe2"></div>
-<div class="grid" id="roundCards"></div></section>
+    <h2>Round movement &mdash; OpenVerse '26</h2>
+    <div class="pipe" id="pipe"></div>
 
-<section data-page="Submissions"><div class="grid" id="projects"></div></section>
+    <h2>Registrations</h2>
+    <div class="card" id="chart"></div>
+  </section>
 
-<section data-page="My Track">
-<div class="card"><span class="pill">BEST USE OF ADAPTION</span><h2>₹25,000 Prize Track</h2><p class="mut">Criteria: Adaption used in core product • Working demo • Clear impact</p>
-<div class="bar"><i style="width:72%"></i></div><p>432 / 600 teams entered your track</p></div>
-<h2>Track entries</h2><table><thead><tr><th>Team</th><th>Project</th><th>Adaption use</th><th>Score</th><th>Action</th></tr></thead><tbody id="track"></tbody></table>
-</section>
+  <section data-page="Students &amp; Teams">
+    <div class="toolbar">
+      <input id="q" placeholder="Search by team, student, college or tech stack">
+      <select><option>All rounds</option><option>Round 1</option><option>Round 2</option><option>Round 3</option></select>
+      <select><option>All colleges</option></select>
+      <button class="btn light">Export CSV</button>
+    </div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Team</th><th>Team leader</th><th>College</th><th>Members</th><th>Tech stack</th><th>Current round</th><th>Status</th></tr></thead>
+      <tbody id="teams"></tbody>
+    </table></div>
+    <p class="mut" style="font-size:12.5px">Showing sample teams. Email and phone are visible only where the student has given consent.</p>
+  </section>
 
-<section data-page="Leaderboard"><table><thead><tr><th>Rank</th><th>Team</th><th>Project</th><th>Round</th><th>Score</th></tr></thead><tbody id="board"></tbody></table></section>
+  <section data-page="Rounds">
+    <div class="pipe" id="pipe2"></div>
+    <h2>Round details</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Round</th><th>Dates</th><th>Teams</th><th>Submissions received</th><th>Shortlisted</th><th>Status</th></tr></thead>
+      <tbody id="roundRows"></tbody>
+    </table></div>
+  </section>
 
-<section data-page="Credits">
-<div class="grid">
-<div class="card"><div class="stat">3,000</div><p>Expected signups</p></div>
-<div class="card"><div class="stat">2,184</div><p>Referral signups</p><div class="bar"><i style="width:73%"></i></div></div>
-<div class="card"><div class="stat">$500</div><p>Participant credits</p></div>
-<div class="card"><div class="stat">$1,000</div><p>Winner credits</p></div></div>
-<h2>Redemptions</h2><table><thead><tr><th>Team</th><th>Credits claimed</th><th>Status</th></tr></thead><tbody id="credits"></tbody></table>
-</section>
+  <section data-page="Submissions">
+    <div class="toolbar"><input placeholder="Search projects"><select><option>All rounds</option><option>Round 1</option><option>Round 2</option><option>Round 3</option></select></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Project</th><th>Team</th><th>Tech stack</th><th>Round</th><th>Score</th><th>Links</th></tr></thead>
+      <tbody id="projects"></tbody>
+    </table></div>
+  </section>
 
-<section data-page="Workshop & Swag">
-<div class="grid">
-<div class="card"><h3>🎤 Adaption Workshop</h3><p class="mut">Live session • Attendance 1,240 • Recording available</p><div class="bar"><i style="width:82%"></i></div></div>
-<div class="card"><h3>🎁 Swag Tracker</h3><p>VIP kits: 2 ordered<br>Winner kits: pending winners<br>Participant kits: late Jan</p></div>
-<div class="card"><h3>📸 Social Proof</h3><p>Partner poster ✓<br>Event page logo ✓<br>Instagram reel ✓<br>Stage branding: Feb event</p></div></div>
-</section>
+  <section data-page="My Track">
+    <div class="card">
+      <span class="pill blue">Best Use of Adaption</span>
+      <h2 style="margin-top:12px">&#8377;25,000 Prize Track</h2>
+      <p class="mut">Criteria: Adaption used in the core product &middot; Working demo &middot; Clear impact</p>
+      <div class="bar" style="max-width:520px"><i style="width:72%"></i></div>
+      <p style="margin:8px 0 0">432 of 600 teams have entered your track (72%)</p>
+    </div>
+    <h2>Track entries</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Team</th><th>Project</th><th>How Adaption is used</th><th>Score</th><th>Action</th></tr></thead>
+      <tbody id="track"></tbody>
+    </table></div>
+  </section>
 
-<section data-page="Profile & Billing">
-<div class="grid">
-<div class="card"><h3>Adaption Profile</h3><p class="mut">Official Partner Q1 2027<br>Logo, about, referral link, offers</p><button class="btn">Edit Profile</button></div>
-<div class="card"><h3>MoU</h3><p>Q1 2027 MoU signed ✓<br>Valid till Mar 2027</p><button class="btn">Download MoU</button></div>
-<div class="card"><h3>Invoice / Payment</h3><p>₹25,000 prize pool<br>Status: <span class="tag g">Confirmed</span></p></div>
-<div class="card"><h3>Support</h3><p class="mut">Direct CampusCode partner support</p><button class="btn">Chat Support</button></div></div>
-<h2>Next events</h2><div class="grid" id="next"></div>
-</section>
+  <section data-page="Leaderboard">
+    <div class="tblwrap"><table>
+      <thead><tr><th>Rank</th><th>Team</th><th>Project</th><th>College</th><th>Round</th><th>Score</th></tr></thead>
+      <tbody id="board"></tbody>
+    </table></div>
+  </section>
 
-</main></div>
+  <section data-page="Credits">
+    <div class="stats">
+      <div class="card"><div class="stat-label">Expected signups</div><div class="stat">3,000</div></div>
+      <div class="card"><div class="stat-label">Referral signups</div><div class="stat">2,184</div><div class="bar"><i style="width:73%"></i></div><div class="delta" style="margin-top:6px">73% <span>of target</span></div></div>
+      <div class="card"><div class="stat-label">Participant credits</div><div class="stat">$500</div></div>
+      <div class="card"><div class="stat-label">Winner credits</div><div class="stat">$1,000</div></div>
+    </div>
+    <h2>Credit redemptions</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Team</th><th>Credits claimed</th><th>Claimed on</th><th>Status</th></tr></thead>
+      <tbody id="credits"></tbody>
+    </table></div>
+  </section>
+
+  <section data-page="Workshop &amp; Swag">
+    <div class="grid">
+      <div class="card"><h3>Adaption Workshop</h3>
+        <div class="kv"><span class="mut">Attendance</span><b>1,240 students</b></div>
+        <div class="kv"><span class="mut">Recording</span><a href="#">Watch recording</a></div>
+        <div class="bar" style="margin-top:12px"><i style="width:82%"></i></div>
+        <p class="mut" style="margin:6px 0 0;font-size:12.5px">82% of registered students attended</p></div>
+      <div class="card"><h3>Swag tracker</h3>
+        <div class="kv"><span class="mut">VIP kits</span><b>2 ordered</b></div>
+        <div class="kv"><span class="mut">Winner kits</span><b>Pending winners</b></div>
+        <div class="kv"><span class="mut">Participant kits</span><b>Late January</b></div></div>
+      <div class="card"><h3>Branding delivered</h3>
+        <div class="kv"><span>Partner poster</span><span class="pill green">Done</span></div>
+        <div class="kv"><span>Event page logo</span><span class="pill green">Done</span></div>
+        <div class="kv"><span>Instagram reel</span><span class="pill green">Done</span></div>
+        <div class="kv"><span>Stage branding</span><span class="pill amber">Feb event</span></div></div>
+    </div>
+  </section>
+
+  <section data-page="Profile &amp; Billing">
+    <div class="grid">
+      <div class="card"><h3>Company profile</h3>
+        <div class="kv"><span class="mut">Partner</span><b>Adaption</b></div>
+        <div class="kv"><span class="mut">Plan</span><b>Official Partner, Q1 2027</b></div>
+        <div class="kv"><span class="mut">Referral link</span><a href="#">adaptionlabs.ai/.../campuscode</a></div>
+        <p style="margin:14px 0 0"><button class="btn light small">Edit profile</button></p></div>
+      <div class="card"><h3>Agreement</h3>
+        <div class="kv"><span class="mut">MoU status</span><span class="pill green">Signed</span></div>
+        <div class="kv"><span class="mut">Valid till</span><b>March 2027</b></div>
+        <p style="margin:14px 0 0"><button class="btn light small">Download MoU</button></p></div>
+      <div class="card"><h3>Payments</h3>
+        <div class="kv"><span class="mut">Prize pool</span><b>&#8377;25,000</b></div>
+        <div class="kv"><span class="mut">Status</span><span class="pill green">Confirmed</span></div>
+        <div class="kv"><span class="mut">Invoice</span><a href="#">Download</a></div></div>
+      <div class="card"><h3>Support</h3>
+        <p class="mut">Questions about your sponsorship, branding or track?</p>
+        <button class="btn light small">Contact CampusCode team</button></div>
+    </div>
+    <h2>Upcoming events</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Event</th><th>Schedule</th><th>Expected registrations</th><th></th></tr></thead>
+      <tbody id="next"></tbody>
+    </table></div>
+  </section>
+
+  <footer>CampusCode Partner Dashboard &middot; Preview build with sample data</footer>
+</main>
+</div>
+
 <script>
-const pages=[["🏠","Dashboard"],["👥","Students & Teams"],["🔁","Rounds"],["🚀","Submissions"],["🏆","My Track"],["📊","Leaderboard"],["💳","Credits"],["🎤","Workshop & Swag"],["⚙️","Profile & Billing"]];
+const I={
+ home:'<path d="M3 10.5 8 3l5 7.5"/><path d="M5 9v7h6V9"/>',
+ users:'<circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c.6-2.4 2.4-3.5 4.5-3.5S9.9 11.6 10.5 14"/><path d="M11 3.4a2.5 2.5 0 0 1 0 4.4M12.5 10.7c1.2.5 2 1.6 2.3 3.3"/>',
+ layers:'<path d="m8 2 6.5 3.5L8 9 1.5 5.5Z"/><path d="m1.5 9 6.5 3.5L14.5 9"/><path d="m1.5 12.5 6.5 3.5 6.5-3.5"/>',
+ folder:'<path d="M1.5 4.5A1.5 1.5 0 0 1 3 3h3l2 2h5a1.5 1.5 0 0 1 1.5 1.5V12A1.5 1.5 0 0 1 13 13.5H3A1.5 1.5 0 0 1 1.5 12Z"/>',
+ award:'<circle cx="8" cy="6" r="4"/><path d="m5.5 9.5-1.5 5L8 12l4 2.5-1.5-5"/>',
+ chart:'<path d="M2 14V8M6 14V4M10 14v-6M14 14V2"/>',
+ card:'<rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M1.5 6.5h13"/>',
+ video:'<rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="m10.5 8 4-2.5v5l-4-2.5"/>',
+ gear:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/>'};
+const pages=[["home","Overview"],["users","Students & Teams"],["layers","Rounds"],["folder","Submissions"],["award","My Track"],["chart","Leaderboard"],["card","Credits"],["video","Workshop & Swag"],["gear","Profile & Billing"]];
 const nav=document.getElementById('nav');
-pages.forEach(([icon,name],i)=>{let b=document.createElement('button');b.innerHTML=icon+' <span>'+name+'</span>';if(!i)b.className='active';
-b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.dataset.page===name));
-document.getElementById('title').textContent=name==='Dashboard'?'Partner Dashboard':name;window.scrollTo(0,0)};nav.appendChild(b)});
+pages.forEach(([icon,name],i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<svg viewBox="0 0 16 16">'+I[icon]+'</svg><span>'+name+'</span>';
+  if(!i)b.className='active';
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.dataset.page===name));
+    document.getElementById('title').textContent=name;window.scrollTo(0,0);
+  };
+  nav.appendChild(b);
+});
 
-const stats=[[1104,"Registered students"],[645,"Teams"],[383,"Colleges"],[2184,"Adaption signups"],["₹25,000","Prize pool"],["72%","Track entry rate"]];
-document.getElementById('stats').innerHTML=stats.map(s=>`<div class="card"><div class="stat">${s[0]}</div><p>${s[1]}</p></div>`).join('');
+const stats=[["Registered students","1,104","+184 this week"],["Teams","645","+92 this week"],["Colleges","383",""],["Adaption signups","2,184","73% of target"],["Prize pool","₹25,000","Confirmed"],["Track entries","72%","432 of 600 teams"]];
+document.getElementById('stats').innerHTML=stats.map(s=>
+ '<div class="card"><div class="stat-label">'+s[0]+'</div><div class="stat">'+s[1]+'</div>'+(s[2]?'<div class="delta">'+s[2]+'</div>':'')+'</div>').join('');
 
-const events=[["OpenVerse '26","24 Dec – 2 Jan • Online","1,104 students • 645 teams","LIVE"],
-["CodeNeuraX Hackathon","Feb 2027 • Online","3,000 expected • Adaption track","UPCOMING"],
-["Q1 Event 3","Mar 2027","Planning","DRAFT"],["Q1 Event 4","Mar 2027","Planning","DRAFT"]];
-document.getElementById('events').innerHTML=events.map(e=>`<div class="card"><span class="tag g">${e[3]}</span><h3 style="margin-top:10px">${e[0]}</h3><p class="mut">${e[1]}<br>${e[2]}</p></div>`).join('');
-document.getElementById('next').innerHTML=events.slice(1).map(e=>`<div class="card"><h3>${e[0]}</h3><p class="mut">${e[1]}</p><button class="btn">Sponsor Again</button></div>`).join('');
+const events=[
+ ["OpenVerse '26","24 Dec 2026 – 2 Jan 2027","Online","1,104","645","Official Partner","green","Live"],
+ ["CodeNeuraX Hackathon","February 2027","Online","3,000 expected","—","Track Partner","blue","Upcoming"],
+ ["Q1 Event 3","March 2027","Online","—","—","Official Partner","grey","Planning"],
+ ["Q1 Event 4","March 2027","Online","—","—","Official Partner","grey","Planning"]];
+document.getElementById('events').innerHTML=events.map(e=>
+ '<tr><td><b>'+e[0]+'</b></td><td>'+e[1]+'</td><td>'+e[2]+'</td><td>'+e[3]+'</td><td>'+e[4]+'</td><td>'+e[5]+'</td><td><span class="pill '+e[6]+'">'+e[7]+'</span></td></tr>').join('');
+document.getElementById('next').innerHTML=events.slice(1).map(e=>
+ '<tr><td><b>'+e[0]+'</b></td><td>'+e[1]+'</td><td>'+e[3]+'</td><td style="text-align:right"><button class="btn light small">Sponsor this event</button></td></tr>').join('');
 
-const rounds=[["Registered",645],["Round 1 Idea",520],["Round 2 PPT",180],["Round 3 Demo",40],["Winners",3]];
-const pipeHTML=rounds.map(r=>`<div class="card"><div class="stat">${r[1]}</div><p>${r[0]}</p><div class="bar"><i style="width:${r[1]/645*100}%"></i></div></div>`).join('');
-pipe.innerHTML=pipeHTML;pipe2.innerHTML=pipeHTML;
-roundCards.innerHTML=rounds.slice(1).map(r=>`<div class="card"><h3>${r[0]}</h3><p class="mut">${r[1]} teams • View teams, submissions & scores</p></div>`).join('');
+const rounds=[["Registered",645],["Round 1 · Idea",520],["Round 2 · PPT / Prototype",180],["Round 3 · Demo",40],["Winners",3]];
+const pipeHTML=rounds.map(r=>'<div><div class="n">'+r[1]+'</div><div class="l">'+r[0]+' teams</div><div class="bar"><i style="width:'+Math.max(r[1]/645*100,2)+'%"></i></div></div>').join('');
+document.getElementById('pipe').innerHTML=pipeHTML;
+document.getElementById('pipe2').innerHTML=pipeHTML;
 
-chart.innerHTML=[120,280,475,730,920,1104].map((v,i)=>`<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><span class="mut" style="width:50px">Day ${i+1}</span><div class="bar" style="flex:1"><i style="width:${v/11.04}%"></i></div><b>${v}</b></div>`).join('');
+const roundRows=[
+ ["Round 1 · Idea submission","24 – 26 Dec 2026","645","520","180","green","In progress"],
+ ["Round 2 · PPT / Prototype","27 – 29 Dec 2026","180","—","40","grey","Upcoming"],
+ ["Round 3 · Demo","30 Dec 2026 – 1 Jan 2027","40","—","3","grey","Upcoming"],
+ ["Winners announced","2 Jan 2027","3","—","—","grey","Upcoming"]];
+document.getElementById('roundRows').innerHTML=roundRows.map(r=>
+ '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td><span class="pill '+r[5]+'">'+r[6]+'</span></td></tr>').join('');
 
-const teamsData=[["NEXORA","Aarav S","VIT Vellore",4,"React • Adaption","R3","Selected"],["ByteForce","Priya K","SRM Chennai",3,"Next.js • AI","R2","Selected"],
-["Tech Titans","Rohan M","BIHER Chennai",5,"MERN","R2","In review"],["SoloSpark","Ananya R","JNTU Hyderabad",2,"Python • ML","R1","Submitted"],
-["CodeKadai","Vikram T","Anna University",4,"Flutter","R3","Selected"],["PixelForge","Sneha D","PSG Coimbatore",3,"React • Adaption","R2","Selected"]];
-function renderTeams(f=''){teams.innerHTML=teamsData.filter(t=>t.join(' ').toLowerCase().includes(f.toLowerCase()))
-.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td><td><span class="tag">${t[5]}</span></td><td><span class="tag g">${t[6]}</span></td></tr>`).join('')}
-renderTeams();q.oninput=e=>renderTeams(e.target.value);
+document.getElementById('chart').innerHTML=[120,280,475,730,920,1104].map((v,i)=>
+ '<div class="chartrow"><span class="d">Day '+(i+1)+'</span><div class="bar"><i style="width:'+(v/11.04)+'%"></i></div><b>'+v.toLocaleString('en-IN')+'</b></div>').join('');
 
-projects.innerHTML=teamsData.map((t,i)=>`<div class="card"><span class="tag">${t[5]}</span><h3 style="margin-top:10px">${["AI Study Copilot","Smart Attendance","Campus Lost & Found","Health Triage Bot","Local Shop Billing","Design Review AI"][i]}</h3><p class="mut">Team ${t[0]} • ${t[4]}</p><p>GitHub ↗ &nbsp; Live Demo ↗ &nbsp; Video ↗</p><b>Score ${92-i*3}/100</b></div>`).join('');
-track.innerHTML=teamsData.slice(0,4).map((t,i)=>`<tr><td><b>${t[0]}</b></td><td>Project ${i+1}</td><td>Core workflow</td><td>${94-i*2}</td><td><button class="btn">Shortlist</button></td></tr>`).join('');
-board.innerHTML=teamsData.map((t,i)=>`<tr><td>#${i+1}</td><td><b>${t[0]}</b></td><td>Project ${i+1}</td><td>${t[5]}</td><td><b>${96-i*3}</b></td></tr>`).join('');
-credits.innerHTML=teamsData.slice(0,4).map(t=>`<tr><td>${t[0]}</td><td>$500 claimed</td><td><span class="tag g">Active</span></td></tr>`).join('');
+const teamsData=[
+ ["NEXORA","Aarav S","VIT Vellore",4,"React, Adaption","Round 3","green","Selected"],
+ ["ByteForce","Priya K","SRM Chennai",3,"Next.js, AI","Round 2","green","Selected"],
+ ["Tech Titans","Rohan M","BIHER Chennai",5,"MERN","Round 2","amber","In review"],
+ ["SoloSpark","Ananya R","JNTU Hyderabad",2,"Python, ML","Round 1","blue","Submitted"],
+ ["CodeKadai","Vikram T","Anna University",4,"Flutter","Round 3","green","Selected"],
+ ["PixelForge","Sneha D","PSG Coimbatore",3,"React, Adaption","Round 2","green","Selected"]];
+function renderTeams(f){
+  f=(f||'').toLowerCase();
+  document.getElementById('teams').innerHTML=teamsData.filter(t=>t.join(' ').toLowerCase().includes(f)).map(t=>
+   '<tr><td><b>'+t[0]+'</b></td><td>'+t[1]+'</td><td>'+t[2]+'</td><td>'+t[3]+'</td><td>'+t[4]+'</td><td>'+t[5]+'</td><td><span class="pill '+t[6]+'">'+t[7]+'</span></td></tr>').join('')
+   ||'<tr><td colspan="7" class="mut">No teams match your search.</td></tr>';
+}
+renderTeams('');
+document.getElementById('q').addEventListener('input',e=>renderTeams(e.target.value));
+
+const projectNames=["AI Study Copilot","Smart Attendance","Campus Lost & Found","Health Triage Bot","Local Shop Billing","Design Review AI"];
+document.getElementById('projects').innerHTML=teamsData.map((t,i)=>
+ '<tr><td><b>'+projectNames[i]+'</b></td><td>'+t[0]+'</td><td>'+t[4]+'</td><td>'+t[5]+'</td><td><b>'+(92-i*3)+'</b> / 100</td><td><a href="#">GitHub</a> &nbsp; <a href="#">Live demo</a> &nbsp; <a href="#">Video</a></td></tr>').join('');
+
+document.getElementById('track').innerHTML=teamsData.slice(0,4).map((t,i)=>
+ '<tr><td><b>'+t[0]+'</b></td><td>'+projectNames[i]+'</td><td>Core workflow</td><td><b>'+(94-i*2)+'</b></td><td><button class="btn light small">Shortlist</button></td></tr>').join('');
+
+document.getElementById('board').innerHTML=teamsData.map((t,i)=>
+ '<tr><td>'+(i+1)+'</td><td><b>'+t[0]+'</b></td><td>'+projectNames[i]+'</td><td>'+t[2]+'</td><td>'+t[5]+'</td><td><b>'+(96-i*3)+'</b></td></tr>').join('');
+
+document.getElementById('credits').innerHTML=teamsData.slice(0,4).map((t,i)=>
+ '<tr><td><b>'+t[0]+'</b></td><td>$500 participant credits</td><td>'+(12+i)+' Dec 2026</td><td><span class="pill green">Active</span></td></tr>').join('');
 </script></body></html>
