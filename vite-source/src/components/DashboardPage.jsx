@@ -130,7 +130,7 @@ const communications = [
 const VIEW_TITLES = {
   overview: "Overview",
   explore: "Explore Hackathons",
-  event: "ReBuild ’26",
+  event: window.location.pathname.includes("openverse-26") ? "OpenVerse ’26" : "ReBuild ’26",
   "my-events": "My Events",
   hackmate: "HackMate",
   ideacheck: "IdeaCheck",

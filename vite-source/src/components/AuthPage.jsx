@@ -76,8 +76,9 @@ export default function AuthPage({ initialMode = 'login' }) {
   const [success, setSuccess] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  const [liEmail, setLiEmail] = useState('');
-  const [liPass, setLiPass] = useState('');
+  // Demo student prefilled for the OpenVerse '26 briefing demo (fake data).
+  const [liEmail, setLiEmail] = useState('piyush.demo@campuscode.co.in');
+  const [liPass, setLiPass] = useState('demo1234');
   const [rgName, setRgName] = useState('');
   const [rgEmail, setRgEmail] = useState('');
   const [rgCollege, setRgCollege] = useState('');
@@ -197,7 +198,9 @@ export default function AuthPage({ initialMode = 'login' }) {
     ok = checkCaptcha('li') && ok;
     if (!ok) return;
     const em = liEmail.trim();
-    const name = em.split('@')[0].replace(/[._-]+/g, ' ').trim() || 'Builder';
+    const name = em.toLowerCase() === 'piyush.demo@campuscode.co.in'
+      ? 'Piyush Pal'
+      : em.split('@')[0].replace(/[._-]+/g, ' ').trim() || 'Builder';
     // Organisers sign in with two-factor authentication: show the OTP card.
     if (role === 'organizer') {
       setPendingLoginPass({ name, meta: em.toUpperCase() });
@@ -749,7 +752,10 @@ export default function AuthPage({ initialMode = 'login' }) {
                       {copied ? 'COPIED ✓' : 'COPY PASS ID'}
                     </button>
                   )}
-                  <button className="btn btn-main" type="button" data-back onClick={() => setView(lastViewRef.current)}>
+                  <a className="btn btn-main" href="/my-events">
+                    ENTER DASHBOARD →
+                  </a>
+                  <button className="btn btn-ghost" type="button" data-back onClick={() => setView(lastViewRef.current)}>
                     ← BACK
                   </button>
                 </div>

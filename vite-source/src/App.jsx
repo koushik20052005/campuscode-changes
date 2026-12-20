@@ -171,7 +171,7 @@ export default function App() {
   const isLanding = /^\/landing\/?$/.test(window.location.pathname);
   const isDashboard = /^\/dashboard\/?$/.test(window.location.pathname);
   const isExplore = /^\/explore\/?$/.test(window.location.pathname);
-  const isEventWorkspace = /^\/events\/rebuild-26\/?$/.test(
+  const isEventWorkspace = /^\/events\/(rebuild-26|openverse-26)\/?$/.test(
     window.location.pathname,
   );
   const isMyEvents = /^\/my-events\/?$/.test(window.location.pathname);
