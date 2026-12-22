@@ -125,6 +125,47 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
   main{padding:16px 14px 32px}
   .pipe>div{border-bottom:1px solid #eef2f7}
 }
+
+/* === Partner experience v2: gratitude, motion, scoped event === */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(139,207,25,.55)}70%{box-shadow:0 0 0 9px rgba(139,207,25,0)}100%{box-shadow:0 0 0 0 rgba(139,207,25,0)}}
+@keyframes barGrow{from{width:0}}
+section.on>*{animation:fadeUp .45s ease both}
+
+.card,.tblwrap,.pipe{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(91,77,228,.14)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(91,77,228,.3)}
+.bar i{animation:barGrow 1s ease both}
+.hero{position:relative;overflow:hidden;border-radius:16px;padding:28px;color:#fff;background:radial-gradient(600px 260px at 85% -20%,rgba(139,207,25,.55),transparent 60%),radial-gradient(520px 300px at 0% 120%,rgba(117,102,255,.8),transparent 60%),linear-gradient(120deg,#090909,#241b63 62%,#3b2fb8);margin-bottom:16px;box-shadow:0 18px 40px rgba(9,9,9,.25)}
+.hero:after{content:"///";position:absolute;right:18px;top:2px;font-size:92px;font-weight:900;letter-spacing:-14px;color:rgba(255,255,255,.09);transform:skewX(-14deg)}
+.hero .eyebrow{color:#b7ef62;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.hero h2{color:#fff;font-size:30px;line-height:1.12;margin:8px 0;max-width:680px}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,#b7ef62,#fff,#b7ef62);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.hero p{color:#dbe4ff;max-width:640px;margin:0 0 18px;font-size:14.5px}
+.hero .actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.btn.lime{background:#8bcf19;border-color:#8bcf19;color:#090909}.btn.lime:hover{background:#a8e62e}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px;position:relative;z-index:1}
+.impact div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px;backdrop-filter:blur(4px)}
+.impact b{font-size:23px;display:block}.impact span{color:#c7d2fe;font-size:12px}
+.assigned{display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,#efeaff,#f4ffd9);border:1px solid #d9d2ff;border-radius:14px;padding:16px;margin-bottom:16px}
+.assigned .lock{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#090909;color:#8bcf19;display:flex;align-items:center;justify-content:center;font-size:20px;animation:floaty 4s ease-in-out infinite}
+.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8bcf19;animation:pulseDot 1.8s infinite;margin-right:6px}
+.quote{font-size:19px;line-height:1.35;font-weight:700;color:#111827}
+.quote:before{content:"“";color:#8bcf19;font-size:34px;line-height:0;vertical-align:-8px;margin-right:2px}
+.give{position:relative;overflow:hidden}
+.give .icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,#7566ff,#5b4de4);color:#fff;margin-bottom:12px}
+.give:nth-child(even) .icon{background:linear-gradient(135deg,#8bcf19,#5a9406)}
+.give .big{font-size:25px;font-weight:800;color:#090909}
+.nextcta{border-radius:16px;padding:24px;color:#fff;background:linear-gradient(115deg,#5b4de4,#7566ff 55%,#8bcf19 135%);display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.nextcta h3{color:#fff;font-size:21px}.nextcta p{color:#eef2ff;margin:4px 0 0;max-width:620px}
+.student{display:flex;align-items:center;gap:10px}.student .av{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:linear-gradient(135deg,#7566ff,#8bcf19);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+.ccid{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:#5b4de4;background:#efeaff;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.scopebox{margin-top:12px;background:#090909;color:#fff;border-radius:12px;padding:13px}
+.scopebox b{color:#b7ef62}.scopebox div{color:#cbd5e1;font-size:12px;margin-top:3px}
+@media(max-width:860px){.hero{padding:20px}.hero h2{font-size:24px}.assigned{align-items:flex-start}}
 </style></head><body>
 
 <header class="topbar">
@@ -140,22 +181,36 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
 
 <div class="layout">
 <aside>
-  <div class="org"><b>NexusCode</b><div>Q1 2027 &middot; First partner</div><span class="badge">IDE Partner</span></div>
+  <div class="org"><b>NexusCode</b><div>Q1 2027 &middot; First partner</div><span class="badge">IDE Partner</span><div class="scopebox"><span class="livedot"></span><b>Assigned event</b><div>OpenVerse '26 only<br>24 Dec 2026 – 2 Jan 2027</div></div></div>
   <nav id="nav"></nav>
 </aside>
 
 <main>
   <div class="crumb">Home / Partner Dashboard</div>
   <div class="head">
-    <div><h1 id="title" class="slashtitle">Overview</h1><div class="sub">Track your sponsored events, registrations and round progress.</div></div>
+    <div><h1 id="title" class="slashtitle">Overview</h1><div class="sub">Your assigned hackathon, your students, and the impact you are creating.</div></div>
     <button class="btn">Sponsor Next Event</button>
   </div>
-  <div class="note">Preview with sample data for demonstration. Student contact details are shown only with student consent in the live version.</div>
+  <div class="note">Preview with sample data. You can access only the hackathon assigned to NexusCode — other events and their students stay private.</div>
 
   <section data-page="Overview" class="on">
+    <div class="hero">
+      <div class="eyebrow">Thank you for partnering with CampusCode</div>
+      <h2>One big step by NexusCode can <em>change a student’s future.</em></h2>
+      <p>Because of you, 1,104 students are building with a real IDE, real mentorship and a real chance to be seen. This is not just sponsorship — this is where their story starts.</p>
+      <div class="actions"><button class="btn lime" onclick="goPage('Your Contribution')">See what you are giving</button><button class="btn ghost" onclick="goPage('Students & Teams')">Meet your students</button></div>
+      <div class="impact">
+        <div><b data-count="1104">0</b><span>students empowered</span></div>
+        <div><b data-count="645">0</b><span>teams building</span></div>
+        <div><b data-count="383">0</b><span>colleges reached</span></div>
+        <div><b data-count="2184">0</b><span>NexusCode signups</span></div>
+      </div>
+    </div>
+    <div class="assigned"><div class="lock">🔒</div><div><b><span class="livedot"></span>Your assigned hackathon: OpenVerse '26</b><div class="mut">Scoped access is on. This dashboard shows only OpenVerse '26 registrations, teams, rounds and submissions assigned to NexusCode.</div></div><span class="pill green" style="margin-left:auto">Live</span></div>
+
     <div class="stats" id="stats"></div>
 
-    <h2>Events you are sponsoring</h2>
+    <h2>Your assigned hackathon</h2>
     <div class="tblwrap"><table>
       <thead><tr><th>Event</th><th>Schedule</th><th>Mode</th><th>Registrations</th><th>Teams</th><th>Your role</th><th>Status</th></tr></thead>
       <tbody id="events"></tbody>
@@ -177,16 +232,45 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
 
   <section data-page="Students &amp; Teams">
     <div class="toolbar">
-      <input id="q" placeholder="Search by team, student, college or tech stack">
+      <input id="q" placeholder="Search team, student name, email, CC ID or college">
       <select><option>All rounds</option><option>Round 1</option><option>Round 2</option><option>Round 3</option></select>
       <select><option>All colleges</option></select>
-      <button class="btn light">Export CSV</button>
+      <button class="btn light" id="exportCsv">Export CSV</button>
     </div>
     <div class="tblwrap"><table>
-      <thead><tr><th>Team</th><th>Team leader</th><th>College</th><th>Members</th><th>Tech stack</th><th>Current round</th><th>Status</th></tr></thead>
+      <thead><tr><th>Team name</th><th>Student name</th><th>Email</th><th>CC ID</th><th>College name</th><th>Role</th><th>Round</th><th>Status</th></tr></thead>
       <tbody id="teams"></tbody>
     </table></div>
-    <p class="mut" style="font-size:12.5px">Showing sample teams. Email and phone are visible only where the student has given consent.</p>
+    <p class="mut" style="font-size:12.5px">Registered students of your assigned event only — OpenVerse '26. Sample data in preview.</p>
+  </section>
+
+  
+  <section data-page="Your Contribution">
+    <div class="hero">
+      <div class="eyebrow">Thanks for partnering, NexusCode</div>
+      <h2>You are not giving tools. <em>You are giving belief.</em></h2>
+      <p>Every licence, every workshop minute and every prize rupee tells a student: someone out there believes you can build. One big step changes everything — and you took it.</p>
+      <div class="impact">
+        <div><b data-count="1104">0</b><span>students using NexusCode</span></div>
+        <div><b data-count="645">0</b><span>teams in your event</span></div>
+        <div><b>₹25,000</b><span>prize track</span></div>
+        <div><b data-count="1240">0</b><span>workshop attendees</span></div>
+      </div>
+    </div>
+    <h2>What NexusCode is giving to OpenVerse '26</h2>
+    <div class="grid">
+      <div class="card give"><div class="icon">⌨️</div><div class="big">IDE for every student</div><p class="mut">NexusCode IDE access for all 1,104 registered participants, so no student is stopped by tooling.</p><span class="pill green">Live for participants</span></div>
+      <div class="card give"><div class="icon">🏆</div><div class="big">₹25,000 prize track</div><p class="mut">Best Use of NexusCode award for the team that builds the strongest product inside your IDE.</p><span class="pill blue">432 teams entered</span></div>
+      <div class="card give"><div class="icon">🎓</div><div class="big">Hands-on workshop</div><p class="mut">A live build-along session that reached 1,240 students and keeps working through the recording.</p><span class="pill green">82% attendance</span></div>
+      <div class="card give"><div class="icon">🚀</div><div class="big">Visibility &amp; hiring signal</div><p class="mut">Logo on the event page, posters and reels — plus early sight of standout student builders.</p><span class="pill amber">Branding delivered</span></div>
+    </div>
+    <h2>Words that carry this partnership</h2>
+    <div class="grid">
+      <div class="card"><p class="quote">Thanks for partnering — students remember who showed up first.</p><p class="mut">CampusCode team</p></div>
+      <div class="card"><p class="quote">One big step changes a career. You helped 1,104 students take it.</p><p class="mut">OpenVerse '26 impact</p></div>
+      <div class="card"><p class="quote">Great companies are not built in offices alone. They are built in classrooms like these.</p><p class="mut">For the next event</p></div>
+    </div>
+    <div class="nextcta"><div><h3>Ready to change the next 3,000 futures?</h3><p>CodeNeuraX Hackathon, February 2027 — 3,000+ registrations expected. Continue as IDE Partner and your impact story grows with CampusCode.</p></div><button class="btn lime" onclick="alert('Preview: CampusCode team will confirm your next-event partnership. Thank you, NexusCode!')">Partner for next event</button></div>
   </section>
 
   <section data-page="Rounds">
@@ -210,13 +294,13 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
     <div class="card">
       <span class="pill blue">Best Use of NexusCode</span>
       <h2 style="margin-top:12px">&#8377;25,000 Prize Track</h2>
-      <p class="mut">Criteria: Adaption used in the core product &middot; Working demo &middot; Clear impact</p>
+      <p class="mut">Criteria: NexusCode IDE used in the core build &middot; Working demo &middot; Clear impact</p>
       <div class="bar" style="max-width:520px"><i style="width:72%"></i></div>
       <p style="margin:8px 0 0">432 of 600 teams have entered your track (72%)</p>
     </div>
     <h2>Track entries</h2>
     <div class="tblwrap"><table>
-      <thead><tr><th>Team</th><th>Project</th><th>How Adaption is used</th><th>Score</th><th>Action</th></tr></thead>
+      <thead><tr><th>Team</th><th>Project</th><th>How NexusCode is used</th><th>Score</th><th>Action</th></tr></thead>
       <tbody id="track"></tbody>
     </table></div>
   </section>
@@ -323,8 +407,9 @@ const I={
  card:'<rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M1.5 6.5h13"/>',
  video:'<rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="m10.5 8 4-2.5v5l-4-2.5"/>',
  gear:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/>'};
-const pages=[["home","Overview"],["users","Students & Teams"],["layers","Rounds"],["folder","Submissions"],["award","My Track"],["chart","Leaderboard"],["card","Credits"],["video","Workshop & Swag"],["folder","MoU & Agreement"],["gear","Profile & Billing"]];
+const pages=[["home","Overview"],["users","Students & Teams"],["award","Your Contribution"],["layers","Rounds"],["folder","Submissions"],["award","My Track"],["chart","Leaderboard"],["card","Credits"],["video","Workshop & Swag"],["folder","MoU & Agreement"],["gear","Profile & Billing"]];
 const nav=document.getElementById('nav');
+function goPage(name){document.querySelectorAll('nav button').forEach(b=>{if(b.textContent.trim()===name)b.click()});}
 pages.forEach(([icon,name],i)=>{
   const b=document.createElement('button');
   b.innerHTML='<svg viewBox="0 0 16 16">'+I[icon]+'</svg><span>'+name+'</span>';
@@ -344,13 +429,10 @@ document.getElementById('stats').innerHTML=stats.map((s,i)=>
  '<div class="card"><div class="stat-label">'+s[0]+'</div><div class="stat">'+s[1]+'</div>'+(s[2]?'<div class="delta">'+s[2]+'</div>':'')+spark(sparks[i],i%2?'#8bcf19':'#7566ff')+'</div>').join('');
 
 const events=[
- ["OpenVerse '26","24 Dec 2026 – 2 Jan 2027","Online","1,104","645","IDE Partner","green","Live"],
- ["CodeNeuraX Hackathon","February 2027","Online","3,000 expected","—","IDE Partner","blue","Upcoming"],
- ["Q1 Event 3","March 2027","Online","—","—","IDE Partner","grey","Planning"],
- ["Q1 Event 4","March 2027","Online","—","—","IDE Partner","grey","Planning"]];
+ ["OpenVerse '26","24 Dec 2026 – 2 Jan 2027","Online","1,104","645","IDE Partner","green","Assigned · Live"]];
 document.getElementById('events').innerHTML=events.map(e=>
  '<tr><td><b>'+e[0]+'</b></td><td>'+e[1]+'</td><td>'+e[2]+'</td><td>'+e[3]+'</td><td>'+e[4]+'</td><td>'+e[5]+'</td><td><span class="pill '+e[6]+'">'+e[7]+'</span></td></tr>').join('');
-document.getElementById('next').innerHTML=events.slice(1).map(e=>
+document.getElementById('next').innerHTML=[["CodeNeuraX Hackathon","February 2027","3,000 expected"],["Next CampusCode Q1 Event","March 2027","To be announced"]].map(e=>
  '<tr><td><b>'+e[0]+'</b></td><td>'+e[1]+'</td><td>'+e[3]+'</td><td style="text-align:right"><button class="btn light small">Sponsor this event</button></td></tr>').join('');
 
 const rounds=[["Registered",645],["Round 1 · Idea",520],["Round 2 · PPT / Prototype",180],["Round 3 · Demo",40],["Winners",3]];
@@ -378,20 +460,39 @@ const cw=[240,510,890,1420,2184];
 document.getElementById('creditBars').innerHTML=cw.map(v=>'<div class="vbar"><b>'+v.toLocaleString('en-IN')+'</b><i style="height:'+Math.round(v/2184*78)+'%"></i></div>').join('');
 document.getElementById('creditLabels').innerHTML=cw.map((v,i)=>'<span>Week '+(i+1)+'</span>').join('');
 
+const studentsData=[
+ ["NEXORA","Aarav Sharma","aarav.sharma@student.edu","CC-A7K2P9","VIT Vellore","Leader","Round 3","green","Selected"],
+ ["NEXORA","Meera Nair","meera.nair@student.edu","CC-M4X8Q1","VIT Vellore","Member","Round 3","green","Selected"],
+ ["ByteForce","Priya Kumar","priya.kumar@student.edu","CC-P9D3L6","SRM Chennai","Leader","Round 2","green","Selected"],
+ ["ByteForce","Arjun Reddy","arjun.reddy@student.edu","CC-R2T7N4","SRM Chennai","Member","Round 2","green","Selected"],
+ ["Tech Titans","Rohan Mehta","rohan.mehta@student.edu","CC-T5B1Z8","BIHER Chennai","Leader","Round 2","amber","In review"],
+ ["Tech Titans","Sana Khan","sana.khan@student.edu","CC-S8H4C2","BIHER Chennai","Member","Round 2","amber","In review"],
+ ["SoloSpark","Ananya Rao","ananya.rao@student.edu","CC-A1F6W3","JNTU Hyderabad","Leader","Round 1","blue","Submitted"],
+ ["CodeKadai","Vikram Thirumal","vikram.t@student.edu","CC-V6K9D5","Anna University","Leader","Round 3","green","Selected"],
+ ["CodeKadai","Divya Lakshmi","divya.l@student.edu","CC-D3P7M9","Anna University","Member","Round 3","green","Selected"],
+ ["PixelForge","Sneha Desai","sneha.desai@student.edu","CC-S2Q8R6","PSG Coimbatore","Leader","Round 2","green","Selected"],
+ ["PixelForge","Karthik Raj","karthik.raj@student.edu","CC-K7N1X4","PSG Coimbatore","Member","Round 2","green","Selected"],
+ ["NullPointers","Isha Verma","isha.verma@student.edu","CC-I5C3B7","VIT Vellore","Leader","Round 1","blue","Submitted"]];
 const teamsData=[
- ["NEXORA","Aarav S","VIT Vellore",4,"React, Adaption","Round 3","green","Selected"],
+ ["NEXORA","Aarav S","VIT Vellore",4,"React, NexusCode","Round 3","green","Selected"],
  ["ByteForce","Priya K","SRM Chennai",3,"Next.js, AI","Round 2","green","Selected"],
  ["Tech Titans","Rohan M","BIHER Chennai",5,"MERN","Round 2","amber","In review"],
  ["SoloSpark","Ananya R","JNTU Hyderabad",2,"Python, ML","Round 1","blue","Submitted"],
  ["CodeKadai","Vikram T","Anna University",4,"Flutter","Round 3","green","Selected"],
- ["PixelForge","Sneha D","PSG Coimbatore",3,"React, Adaption","Round 2","green","Selected"]];
+ ["PixelForge","Sneha D","PSG Coimbatore",3,"React, NexusCode","Round 2","green","Selected"]];
+function initials(n){return n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}
 function renderTeams(f){
   f=(f||'').toLowerCase();
-  document.getElementById('teams').innerHTML=teamsData.filter(t=>t.join(' ').toLowerCase().includes(f)).map(t=>
-   '<tr><td><b>'+t[0]+'</b></td><td>'+t[1]+'</td><td>'+t[2]+'</td><td>'+t[3]+'</td><td>'+t[4]+'</td><td>'+t[5]+'</td><td><span class="pill '+t[6]+'">'+t[7]+'</span></td></tr>').join('')
-   ||'<tr><td colspan="7" class="mut">No teams match your search.</td></tr>';
+  const rows=studentsData.filter(t=>t.join(' ').toLowerCase().includes(f));
+  document.getElementById('teams').innerHTML=rows.map(t=>
+   '<tr><td><b>'+t[0]+'</b></td><td><div class="student"><span class="av">'+initials(t[1])+'</span><b>'+t[1]+'</b></div></td><td><a href="mailto:'+t[2]+'">'+t[2]+'</a></td><td><span class="ccid">'+t[3]+'</span></td><td>'+t[4]+'</td><td>'+t[5]+'</td><td>'+t[6]+'</td><td><span class="pill '+t[7]+'">'+t[8]+'</span></td></tr>').join('')
+   ||'<tr><td colspan="8" class="mut">No students match your search in OpenVerse \'26.</td></tr>';
 }
 renderTeams('');
+document.getElementById('exportCsv').onclick=()=>{
+  const csv='Team name,Student name,Email,CC ID,College name,Role,Round,Status\n'+studentsData.map(r=>[r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[8]].join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='openverse26-nexuscode-students.csv';a.click();
+};
 document.getElementById('q').addEventListener('input',e=>renderTeams(e.target.value));
 
 const projectNames=["AI Study Copilot","Smart Attendance","Campus Lost & Found","Health Triage Bot","Local Shop Billing","Design Review AI"];
@@ -406,4 +507,9 @@ document.getElementById('board').innerHTML=teamsData.map((t,i)=>
 
 document.getElementById('credits').innerHTML=teamsData.slice(0,4).map((t,i)=>
  '<tr><td><b>'+t[0]+'</b></td><td>$500 participant credits</td><td>'+(12+i)+' Dec 2026</td><td><span class="pill green">Active</span></td></tr>').join('');
+
+function animateCounts(scope){(scope||document).querySelectorAll('[data-count]').forEach(el=>{const target=+el.dataset.count;const t0=performance.now();function tick(t){const k=Math.min((t-t0)/1100,1);el.textContent=Math.round(target*(1-Math.pow(1-k,3))).toLocaleString('en-IN');if(k<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})}
+animateCounts(document);
+const _pg=new URLSearchParams(location.search).get('page');if(_pg)goPage(_pg);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>animateCounts(document.querySelector('section.on')),30)));
 </script></body></html>
