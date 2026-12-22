@@ -25,10 +25,10 @@ td{padding:11px 6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 <div class="card"><h3>Add Partner</h3>
 <form id="f">
 <label>Company / Partner name</label><input id="name" required placeholder="e.g. NexusCode">
-<label>Contact person</label><input id="person" placeholder="e.g. NexusCode team">
+<label>Contact person</label><input id="person" placeholder="e.g. Raviteja">
 <label>Contact email</label><input id="email" type="email" required placeholder="partner@company.com">
 <label>Partner type</label><select id="type"><option>IDE Partner</option><option>Official Partner</option><option>Track Partner</option><option>Media Partner</option><option>Supportive Partner</option><option>Prize Sponsor</option><option>Community Partner</option></select>
-<label>Event</label><select><option>CodeNeuraX — Feb 2027</option><option>OpenVerse '26</option><option>All Q1 2027 events</option></select>
+<label>Event</label><select><option>OpenVerse '26</option><option>Upcoming hackathon (planning)</option></select>
 <label>MoU draft (PDF)</label><input type="file" accept=".pdf">
 <button class="btn" type="submit">Create Partner + Generate Login</button>
 <div class="cred" id="cred"></div>
@@ -39,7 +39,7 @@ td{padding:11px 6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 </div></div>
 <script>
 let partners=[
- {n:'NexusCode',p:'First partner',t:'IDE Partner',m:'Signed',c:'green'},
+ {n:'NexusCode',p:'Raviteja',t:'IDE Partner',m:'Awaiting signature',c:'amber'},
  {n:'Adaption',p:'Yana',t:'Official Partner',m:'Signed',c:'green'},
  {n:'n8n',p:'Amandine',t:'Track Partner',m:'Awaiting signature',c:'amber'},
  {n:'Eventopia',p:'Harrish M',t:'Media Partner',m:'Draft uploaded',c:'violet'},
