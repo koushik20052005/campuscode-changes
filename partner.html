@@ -132,14 +132,15 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
   <div class="topsearch"><input placeholder="Search events, teams, students..."></div>
   <div class="topright">
     <span>Help</span><span>Notifications</span>
-    <div class="who"><b>Adaption</b><span>Official Partner</span></div>
-    <div class="avatar">A</div>
+    <div class="who"><b>NexusCode</b><span>IDE Partner</span></div>
+    <div class="avatar">N</div>
+    <a href="partner-login.html" style="font-weight:600">Logout</a>
   </div>
 </header>
 
 <div class="layout">
 <aside>
-  <div class="org"><b>Adaption</b><div>Q1 2027 &middot; Example sponsor</div><span class="badge">Official Partner</span></div>
+  <div class="org"><b>NexusCode</b><div>Q1 2027 &middot; First partner</div><span class="badge">IDE Partner</span></div>
   <nav id="nav"></nav>
 </aside>
 
@@ -207,7 +208,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
 
   <section data-page="My Track">
     <div class="card">
-      <span class="pill blue">Best Use of Adaption</span>
+      <span class="pill blue">Best Use of NexusCode</span>
       <h2 style="margin-top:12px">&#8377;25,000 Prize Track</h2>
       <p class="mut">Criteria: Adaption used in the core product &middot; Working demo &middot; Clear impact</p>
       <div class="bar" style="max-width:520px"><i style="width:72%"></i></div>
@@ -244,7 +245,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
 
   <section data-page="Workshop &amp; Swag">
     <div class="grid">
-      <div class="card"><h3>Adaption Workshop</h3>
+      <div class="card"><h3>NexusCode Workshop</h3>
         <div class="kv"><span class="mut">Attendance</span><b>1,240 students</b></div>
         <div class="kv"><span class="mut">Recording</span><a href="#">Watch recording</a></div>
         <div class="bar" style="margin-top:12px"><i style="width:82%"></i></div>
@@ -264,9 +265,9 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
   <section data-page="Profile &amp; Billing">
     <div class="grid">
       <div class="card"><h3>Company profile</h3>
-        <div class="kv"><span class="mut">Partner</span><b>Adaption</b></div>
-        <div class="kv"><span class="mut">Plan</span><b>Official Partner, Q1 2027</b></div>
-        <div class="kv"><span class="mut">Referral link</span><a href="#">adaptionlabs.ai/.../campuscode</a></div>
+        <div class="kv"><span class="mut">Partner</span><b>NexusCode</b></div>
+        <div class="kv"><span class="mut">Plan</span><b>IDE Partner, Q1 2027</b></div>
+        <div class="kv"><span class="mut">Referral link</span><a href="#">nexuscode.../campuscode</a></div>
         <p style="margin:14px 0 0"><button class="btn light small">Edit profile</button></p></div>
       <div class="card"><h3>Agreement</h3>
         <div class="kv"><span class="mut">MoU status</span><span class="pill green">Signed</span></div>
@@ -287,6 +288,26 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
     </table></div>
   </section>
 
+  <section data-page="MoU &amp; Agreement">
+    <div class="grid">
+      <div class="card"><h3>MoU status</h3>
+        <div class="kv"><span class="mut">Agreement</span><b>IDE Partner, Q1 2027</b></div>
+        <div class="kv"><span class="mut">Status</span><span class="pill green">Signed &amp; verified</span></div>
+        <div class="kv"><span class="mut">Valid till</span><b>31 March 2027</b></div>
+        <div class="kv"><span class="mut">Signed by</span><b>NexusCode team</b></div>
+        <p style="margin:14px 0 0"><button class="btn light small">Download signed MoU</button></p></div>
+      <div class="card"><h3>How MoU works</h3>
+        <div class="kv"><span>1. College Admin uploads MoU draft</span><span class="pill green">Done</span></div>
+        <div class="kv"><span>2. Partner signs &amp; re-uploads</span><span class="pill green">Done</span></div>
+        <div class="kv"><span>3. Organizer verifies</span><span class="pill green">Done</span></div>
+        <p class="mut" style="font-size:12.5px">Renewal for Q2 2027 opens in March.</p></div>
+      <div class="card"><h3>Upload signed MoU</h3>
+        <p class="mut">Got a new agreement from your College Admin? Upload the signed PDF here.</p>
+        <input type="file" accept=".pdf" style="font-size:13px">
+        <p style="margin:14px 0 0"><button class="btn light small">Upload signed copy</button></p></div>
+    </div>
+  </section>
+
   <footer>CampusCode Partner Dashboard &middot; Preview build with sample data</footer>
 </main>
 </div>
@@ -302,7 +323,7 @@ const I={
  card:'<rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M1.5 6.5h13"/>',
  video:'<rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="m10.5 8 4-2.5v5l-4-2.5"/>',
  gear:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/>'};
-const pages=[["home","Overview"],["users","Students & Teams"],["layers","Rounds"],["folder","Submissions"],["award","My Track"],["chart","Leaderboard"],["card","Credits"],["video","Workshop & Swag"],["gear","Profile & Billing"]];
+const pages=[["home","Overview"],["users","Students & Teams"],["layers","Rounds"],["folder","Submissions"],["award","My Track"],["chart","Leaderboard"],["card","Credits"],["video","Workshop & Swag"],["folder","MoU & Agreement"],["gear","Profile & Billing"]];
 const nav=document.getElementById('nav');
 pages.forEach(([icon,name],i)=>{
   const b=document.createElement('button');
@@ -316,17 +337,17 @@ pages.forEach(([icon,name],i)=>{
   nav.appendChild(b);
 });
 
-const stats=[["Registered students","1,104","+184 this week"],["Teams","645","+92 this week"],["Colleges","383",""],["Adaption signups","2,184","73% of target"],["Prize pool","₹25,000","Confirmed"],["Track entries","72%","432 of 600 teams"]];
+const stats=[["Registered students","1,104","+184 this week"],["Teams","645","+92 this week"],["Colleges","383",""],["NexusCode signups","2,184","73% of target"],["Prize pool","₹25,000","Confirmed"],["Track entries","72%","432 of 600 teams"]];
 const sparks=[[20,34,30,48,62,80],[18,28,40,38,58,74],[24,30,44,52,60,70],[12,26,38,55,68,84],[40,40,55,55,70,70],[10,22,36,50,63,72]];
 function spark(pts,c){const mx=Math.max(...pts);const p=pts.map((v,i)=>(i*18)+','+(30-v/mx*26)).join(' ');return '<svg class="spark" width="92" height="32" viewBox="0 0 90 32"><polyline points="'+p+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round"/></svg>';}
 document.getElementById('stats').innerHTML=stats.map((s,i)=>
  '<div class="card"><div class="stat-label">'+s[0]+'</div><div class="stat">'+s[1]+'</div>'+(s[2]?'<div class="delta">'+s[2]+'</div>':'')+spark(sparks[i],i%2?'#8bcf19':'#7566ff')+'</div>').join('');
 
 const events=[
- ["OpenVerse '26","24 Dec 2026 – 2 Jan 2027","Online","1,104","645","Official Partner","green","Live"],
- ["CodeNeuraX Hackathon","February 2027","Online","3,000 expected","—","Track Partner","blue","Upcoming"],
- ["Q1 Event 3","March 2027","Online","—","—","Official Partner","grey","Planning"],
- ["Q1 Event 4","March 2027","Online","—","—","Official Partner","grey","Planning"]];
+ ["OpenVerse '26","24 Dec 2026 – 2 Jan 2027","Online","1,104","645","IDE Partner","green","Live"],
+ ["CodeNeuraX Hackathon","February 2027","Online","3,000 expected","—","IDE Partner","blue","Upcoming"],
+ ["Q1 Event 3","March 2027","Online","—","—","IDE Partner","grey","Planning"],
+ ["Q1 Event 4","March 2027","Online","—","—","IDE Partner","grey","Planning"]];
 document.getElementById('events').innerHTML=events.map(e=>
  '<tr><td><b>'+e[0]+'</b></td><td>'+e[1]+'</td><td>'+e[2]+'</td><td>'+e[3]+'</td><td>'+e[4]+'</td><td>'+e[5]+'</td><td><span class="pill '+e[6]+'">'+e[7]+'</span></td></tr>').join('');
 document.getElementById('next').innerHTML=events.slice(1).map(e=>
@@ -352,7 +373,7 @@ const colleges=[["VIT Vellore",86],["SRM Chennai",74],["BIHER Chennai",63],["JNT
 document.getElementById('colleges').innerHTML=colleges.map(c=>'<div class="hbar"><span>'+c[0]+'</span><div class="bar"><i style="width:'+Math.round(c[1]/86*100)+'%"></i></div><b>'+c[1]+'</b></div>').join('');
 const funnelCols=['#7566ff','#6a5cff','#5b4de4','#8bcf19','#090909'];
 document.getElementById('funnel').innerHTML=rounds.map((r,i)=>'<div class="frow"><span class="fl">'+r[0]+'</span><div class="fbar" style="width:'+Math.max(r[1]/645*100,11)+'%;background:'+funnelCols[i]+'">'+r[1]+'</div></div>').join('');
-document.getElementById('donut').innerHTML='<svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="52" fill="none" stroke="#eef2f7" stroke-width="17"/><circle cx="66" cy="66" r="52" fill="none" stroke="#7566ff" stroke-width="17" stroke-dasharray="235 327" transform="rotate(-90 66 66)" stroke-linecap="round"/><circle cx="66" cy="66" r="52" fill="none" stroke="#8bcf19" stroke-width="17" stroke-dasharray="72 327" stroke-dashoffset="-235" transform="rotate(-90 66 66)"/><text x="66" y="63" text-anchor="middle" font-size="24" font-weight="700" fill="#090909">72%</text><text x="66" y="82" text-anchor="middle" font-size="10.5" fill="#64748b">in your track</text></svg><div class="legend"><div><span class="dot" style="background:#7566ff"></span>Best Use of Adaption &mdash; 432 teams</div><div><span class="dot" style="background:#8bcf19"></span>Other tracks &mdash; 132 teams</div><div><span class="dot" style="background:#e2e8f0"></span>Not chosen yet &mdash; 81 teams</div></div>';
+document.getElementById('donut').innerHTML='<svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="52" fill="none" stroke="#eef2f7" stroke-width="17"/><circle cx="66" cy="66" r="52" fill="none" stroke="#7566ff" stroke-width="17" stroke-dasharray="235 327" transform="rotate(-90 66 66)" stroke-linecap="round"/><circle cx="66" cy="66" r="52" fill="none" stroke="#8bcf19" stroke-width="17" stroke-dasharray="72 327" stroke-dashoffset="-235" transform="rotate(-90 66 66)"/><text x="66" y="63" text-anchor="middle" font-size="24" font-weight="700" fill="#090909">72%</text><text x="66" y="82" text-anchor="middle" font-size="10.5" fill="#64748b">in your track</text></svg><div class="legend"><div><span class="dot" style="background:#7566ff"></span>Best Use of NexusCode &mdash; 432 teams</div><div><span class="dot" style="background:#8bcf19"></span>Other tracks &mdash; 132 teams</div><div><span class="dot" style="background:#e2e8f0"></span>Not chosen yet &mdash; 81 teams</div></div>';
 const cw=[240,510,890,1420,2184];
 document.getElementById('creditBars').innerHTML=cw.map(v=>'<div class="vbar"><b>'+v.toLocaleString('en-IN')+'</b><i style="height:'+Math.round(v/2184*78)+'%"></i></div>').join('');
 document.getElementById('creditLabels').innerHTML=cw.map((v,i)=>'<span>Week '+(i+1)+'</span>').join('');
