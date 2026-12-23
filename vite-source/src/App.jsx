@@ -18,6 +18,7 @@ import R4Footer from "./components/R4Footer.jsx";
 import SiteModals from "./components/SiteModals.jsx";
 import AuthPage from "./components/AuthPage.jsx";
 import DashboardPage from "./components/DashboardPage.jsx";
+import PublicIdPage from "./components/PublicIdPage.jsx";
 import campuscodeLogoMark from "./assets/campuscode-logo-mark.png";
 
 function SiteHeader({ menuOpen, setMenuOpen, homePrefix = "" }) {
@@ -38,7 +39,7 @@ function SiteHeader({ menuOpen, setMenuOpen, homePrefix = "" }) {
       {" "}
       <a
         className={"brand"}
-        href={homePrefix ? homePrefix : "#top"}
+        href={homePrefix ? "/" : "#top"}
         aria-label={"CAMPUSCODE home"}
       >
         {" "}
@@ -110,8 +111,59 @@ function FinalCtaSection() {
   );
 }
 
-// The landing page — no longer the root. Reachable at /landing.
-function LandingPage({ menuOpen, setMenuOpen, closeMenu, reduceMotion }) {
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const authMatch = window.location.pathname.match(/^\/(login|signup)\/?$/);
+  const isDashboard = /^\/dashboard\/?$/.test(window.location.pathname);
+  const isExplore = /^\/explore\/?$/.test(window.location.pathname);
+  const isEventWorkspace = /^\/events\/(rebuild-26|openverse-26)\/?$/.test(
+    window.location.pathname,
+  );
+  const isMyEvents = /^\/my-events\/?$/.test(window.location.pathname);
+  const isHackMate = /^\/hackmate\/?$/.test(window.location.pathname);
+  const isIdeaCheck = /^\/ideacheck\/?$/.test(window.location.pathname);
+  const isDigitalId = /^\/digital-id\/?$/.test(window.location.pathname);
+  const publicIdMatch = window.location.pathname.match(/^\/id\/([^/]+)\/?$/);
+  const closeMenu = () => setMenuOpen(false);
+  // Cross-page anchor links (e.g. footer About on /login -> /#about) are
+  // full page loads: the browser tries to jump to the fragment before
+  // React has rendered the section, so it stays at the top. Once the
+  // page is mounted, scroll to the hash target if there is one.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return undefined;
+    const el = document.querySelector(hash);
+    if (!el) return undefined;
+    const t = setTimeout(() => el.scrollIntoView({ behavior: "instant" }), 60);
+    return () => clearTimeout(t);
+  }, []);
+  if (authMatch)
+    return (
+      <div
+        className="app-shell"
+        onClick={(event) => {
+          if (event.target.closest("a")) closeMenu();
+        }}
+      >
+        <SiteHeader
+          menuOpen={menuOpen}
+          setMenuOpen={setMenuOpen}
+          homePrefix="/"
+        />
+        <AuthPage initialMode={authMatch[1]} />
+        <R4Footer homePrefix="/" />
+        <SiteModals />
+      </div>
+    );
+  if (isDashboard) return <DashboardPage />;
+  if (isExplore) return <DashboardPage initialView="explore" />;
+  if (isEventWorkspace) return <DashboardPage initialView="event" />;
+  if (isMyEvents) return <DashboardPage initialView="my-events" />;
+  if (isHackMate) return <DashboardPage initialView="hackmate" />;
+  if (isIdeaCheck) return <DashboardPage initialView="ideacheck" />;
+  if (isDigitalId) return <DashboardPage initialView="digital-id" />;
+  if (publicIdMatch) return <PublicIdPage ccId={decodeURIComponent(publicIdMatch[1]).toUpperCase()} />;
   return (
     <div
       className="app-shell"
@@ -160,79 +212,5 @@ function LandingPage({ menuOpen, setMenuOpen, closeMenu, reduceMotion }) {
       <R4Footer />
       <SiteModals />
     </div>
-  );
-}
-
-export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const reduceMotion = useReducedMotion();
-  const authMatch = window.location.pathname.match(/^\/(login|signup)\/?$/);
-  const isRoot = window.location.pathname === "/";
-  const isLanding = /^\/landing\/?$/.test(window.location.pathname);
-  const isDashboard = /^\/dashboard\/?$/.test(window.location.pathname);
-  const isExplore = /^\/explore\/?$/.test(window.location.pathname);
-  const isEventWorkspace = /^\/events\/(rebuild-26|openverse-26)\/?$/.test(
-    window.location.pathname,
-  );
-  const isMyEvents = /^\/my-events\/?$/.test(window.location.pathname);
-  const isHackMate = /^\/hackmate\/?$/.test(window.location.pathname);
-  const isIdeaCheck = /^\/ideacheck\/?$/.test(window.location.pathname);
-  const isDigitalId = /^\/digital-id\/?$/.test(window.location.pathname);
-  const closeMenu = () => setMenuOpen(false);
-  // Cross-page anchor links (e.g. footer About on /login -> /landing#about)
-  // are full page loads: the browser tries to jump to the fragment before
-  // React has rendered the section, so it stays at the top. Once the
-  // page is mounted, scroll to the hash target if there is one.
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (!hash) return undefined;
-    const el = document.querySelector(hash);
-    if (!el) return undefined;
-    const t = setTimeout(() => el.scrollIntoView({ behavior: "instant" }), 60);
-    return () => clearTimeout(t);
-  }, []);
-  if (authMatch)
-    return (
-      <div
-        className="app-shell"
-        onClick={(event) => {
-          if (event.target.closest("a")) closeMenu();
-        }}
-      >
-        <SiteHeader
-          menuOpen={menuOpen}
-          setMenuOpen={setMenuOpen}
-          homePrefix="/landing"
-        />
-        <AuthPage initialMode={authMatch[1]} />
-        <R4Footer homePrefix="/landing" />
-        <SiteModals />
-      </div>
-    );
-  // The student dashboard is the root page now.
-  if (isRoot) return <DashboardPage />;
-  if (isDashboard) return <DashboardPage />;
-  if (isExplore) return <DashboardPage initialView="explore" />;
-  if (isEventWorkspace) return <DashboardPage initialView="event" />;
-  if (isMyEvents) return <DashboardPage initialView="my-events" />;
-  if (isHackMate) return <DashboardPage initialView="hackmate" />;
-  if (isIdeaCheck) return <DashboardPage initialView="ideacheck" />;
-  if (isDigitalId) return <DashboardPage initialView="digital-id" />;
-  if (isLanding)
-    return (
-      <LandingPage
-        menuOpen={menuOpen}
-        setMenuOpen={setMenuOpen}
-        closeMenu={closeMenu}
-        reduceMotion={reduceMotion}
-      />
-    );
-  return (
-    <LandingPage
-      menuOpen={menuOpen}
-      setMenuOpen={setMenuOpen}
-      closeMenu={closeMenu}
-      reduceMotion={reduceMotion}
-    />
   );
 }
