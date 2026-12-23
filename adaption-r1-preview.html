@@ -40,7 +40,13 @@ textarea{height:84px;resize:none;color:#555}
 .btn-lime{background:#a8e62e;color:#090909}
 .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
 .note{font-size:12px;color:#aaa}
-.checkrow{margin-top:18px;background:#fff;color:#111;border-radius:14px;padding:15px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.fields label{margin:0;color:#fff}
+.fields label span{color:#a8e62e}
+.fields input{margin-top:7px;background:#fff}
+.fields small{display:block;color:#aaa;margin-top:6px;font-size:12px;line-height:1.4}
+.err{color:#ff9d8a;font-size:13px;font-weight:700;margin-top:12px;min-height:18px}
+.checkrow{margin-top:14px;background:#fff;color:#111;border-radius:14px;padding:15px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .checkrow input{width:21px;height:21px;accent-color:#82b91a;margin-top:1px;flex:0 0 auto}
 .checkrow strong{font-size:14.5px;letter-spacing:0;text-transform:none}
 .checkrow small{display:block;color:#666;margin-top:3px;line-height:1.45;font-weight:400;letter-spacing:0;text-transform:none}
@@ -52,7 +58,7 @@ textarea{height:84px;resize:none;color:#555}
 @media(max-width:640px){
  .top{padding:0 16px}.top .right{display:none}
  .wrap{padding:20px 14px 86px}h1{font-size:30px}
- .grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
  .adaption-inner{padding:20px}.adaption h2{font-size:25px}
  .actions .btn{width:100%}.submitbar{flex-direction:column;align-items:stretch}
  .submit{width:100%}.dock{gap:12px;font-size:11px;width:calc(100% - 24px);justify-content:center;padding:10px 8px}
@@ -78,21 +84,26 @@ textarea{height:84px;resize:none;color:#555}
   <div class="adaption-inner">
    <span class="badge mono">⚡ Required before submit · Official Partner</span>
    <h2>Register on <span>Adaption Labs</span>, claim <span>500 credits</span></h2>
-   <p>Adaption Labs is CampusCode's Official Partner for 2027. Every OpenVerse '26 participant must register through our referral link before submitting Round 1 — your 500 credits are added on sign-up.</p>
+   <p>Adaption Labs is CampusCode's Official Partner for 2027. Every OpenVerse '26 participant must register through the link below before submitting Round 1 — your 500 credits are added on sign-up.</p>
    <div class="steps">
-    <div class="step"><b>1</b><strong>Open referral link</strong><small>Use only the CampusCode link below.</small></div>
+    <div class="step"><b>1</b><strong>Open Adaption Labs</strong><small>Use only the link below.</small></div>
     <div class="step"><b>2</b><strong>Create account</strong><small>Register with your email on Adaption Labs.</small></div>
     <div class="step"><b>3</b><strong>Claim 500 credits</strong><small>Credits appear in your Adaption account.</small></div>
     <div class="step"><b>4</b><strong>Come back &amp; tick</strong><small>Confirm below to unlock submission.</small></div>
    </div>
    <div class="actions">
-    <button class="btn btn-lime">Register on Adaption Labs ↗</button>
+    <button class="btn btn-lime">Open Adaption Labs ↗</button>
     <button class="btn btn-ghost">Already registered? Tick below ↓</button>
     <span class="note">Opens in a new tab · Takes ~1 minute · Free</span>
    </div>
+   <div class="fields">
+    <label class="mono">Adaption account email <span>*</span><input type="text" id="adaption-email" placeholder="Email you used on Adaption Labs"><small>Use the same email as your CampusCode account.</small></label>
+    <label class="mono">Adaption project link (if created)<input type="text" id="adaption-project" placeholder="https://adaptionlabs.ai/..."><small>Optional — add it if you already created a project.</small></label>
+   </div>
+   <div class="err" id="adaption-err">Enter a valid Adaption account email to unlock submission.</div>
    <label class="checkrow">
     <input type="checkbox" id="adaption-check">
-    <span><strong>I have registered on Adaption Labs through the CampusCode referral link</strong>
+    <span><strong>I registered on Adaption Labs through the link above</strong>
     <small>Required to submit Round 1. Registrations are verified — use the same email as your CampusCode account.</small></span>
    </label>
   </div>
@@ -104,7 +115,8 @@ textarea{height:84px;resize:none;color:#555}
 </main>
 <nav class="dock"><span>Overview</span><span>Explore</span><span>My Events</span><span>HackMate</span><span>AI Tools</span><span>Digital QR</span><span>Account</span></nav>
 <script>
-const c=document.getElementById('adaption-check'),b=document.getElementById('submit-btn');
-c.addEventListener('change',()=>{b.disabled=!c.checked;b.style.background=c.checked?'#a8e62e':'#d9d9d2';b.style.color=c.checked?'#090909':'#888';b.style.cursor=c.checked?'pointer':'not-allowed';document.getElementById('lock-title').textContent=c.checked?'✅ Ready to submit':'🔒 Submission locked';});
+const c=document.getElementById('adaption-check'),b=document.getElementById('submit-btn'),e=document.getElementById('adaption-email'),err=document.getElementById('adaption-err');
+function gate(){const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim());const ready=ok&&c.checked;b.disabled=!ready;b.style.background=ready?'#a8e62e':'#d9d9d2';b.style.color=ready?'#090909':'#888';b.style.cursor=ready?'pointer':'not-allowed';document.getElementById('lock-title').textContent=ready?'✅ Ready to submit':'🔒 Submission locked';err.textContent=!ok?'Enter a valid Adaption account email to unlock submission.':(!c.checked?'Tick the confirmation above to unlock submission.':'');}
+c.addEventListener('change',gate);e.addEventListener('input',gate);gate();
 </script>
 </body></html>
