@@ -26,26 +26,31 @@ textarea{height:76px;resize:none}
 ::placeholder{color:#a8a89e}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 /* partner card */
-.partner{padding:0;overflow:hidden}
-.p-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 28px;border-bottom:1px solid #ecece4}
+.partner{padding:0;overflow:hidden;border-radius:20px;box-shadow:0 18px 44px rgba(18,18,28,.10),0 2px 6px rgba(18,18,28,.05)}
+.p-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 30px;color:#fff;background:#0b0b10;background-image:radial-gradient(560px 180px at 88% -40%,rgba(117,102,255,.34),transparent 62%),repeating-linear-gradient(107deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px)}
+.p-head:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7566ff 0 34%,#8bcf19 34% 46%,transparent 46%)}
 .lockup{display:flex;align-items:center;gap:14px}
-.lockup img{height:21px;display:block}
-.lockup .x{color:#b9b9ae;font-size:13px;font-weight:400}
-.lockup .cc{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px;letter-spacing:-.01em}
+.lockup img{height:23px;display:block;filter:invert(1)}
+.lockup .x{color:#8bcf19;font-size:15px;font-weight:300}
+.lockup .cc{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.015em;color:#fff}
 .lockup .slashes i{height:16px;width:4px}
-.lockup .slashes i:nth-child(1){background:#171717}
-.req{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:550;color:#55554f;border:1px solid #e2e2da;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.lockup .slashes i:nth-child(1){background:#fff}
+.req{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#e8e8e0;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 12px;white-space:nowrap;background:rgba(255,255,255,.04)}
 .req i{width:6px;height:6px;border-radius:50%;background:#8bcf19;display:block}
-.p-body{padding:24px 28px 26px}
-.p-body h2{font-size:20px;font-weight:650;letter-spacing:-.02em}
-.p-body .lede{color:#5f5f58;font-size:14px;line-height:1.65;margin-top:8px;max-width:640px}
-.p-body .lede b{color:#171717;font-weight:600}
+.p-body{padding:30px 30px 28px;background:#fff}
+.p-body h2{font-size:27px;font-weight:700;letter-spacing:-.032em;line-height:1.12}
+.p-body .lede{color:#5c5c55;font-size:15px;line-height:1.7;margin-top:10px;max-width:660px}
+.p-body .lede b{color:#171717;font-weight:700;background:linear-gradient(transparent 62%,rgba(168,230,46,.55) 62%);padding:0 2px;white-space:nowrap}
+.credits{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 18px;border:1px solid #e7e7dc;border-left:3px solid #8bcf19;border-radius:12px;background:#fbfbf7}
+.credits .amt{font-size:34px;font-weight:750;letter-spacing:-.04em;line-height:1}
+.credits .lab{font-size:13px;font-weight:650;letter-spacing:.02em}
+.credits .lab small{display:block;color:#7a7a72;font-weight:400;margin-top:2px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0 4px;padding-top:20px;border-top:1px solid #ecece4}
-.step .n{font-size:11px;font-weight:600;color:#a3a398;letter-spacing:.06em}
+.step .n{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;font-weight:600;color:#7566ff;letter-spacing:.1em}
 .step strong{display:block;font-size:13.5px;font-weight:600;margin:5px 0 3px}
 .step small{color:#7a7a72;font-size:12.5px;line-height:1.5;display:block}
 .actions{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;background:#171717;color:#fff;border:1px solid #171717;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:550;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#111116;color:#fff;border:1px solid #111116;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 16px rgba(17,17,22,.16)}
 .btn:hover{background:#000}
 .actions .note{color:#8a8a80;font-size:12.5px}
 .helper{color:#8a8a80;font-size:12px;margin-top:6px}
@@ -93,6 +98,7 @@ textarea{height:76px;resize:none}
 <div class="p-body">
 <h2>Register on Adaption Labs</h2>
 <p class="lede">Adaption Labs is CampusCode's Official Partner for 2027. Register through the link below before submitting Round 1 — <b>500 credits</b> are added to your account on sign-up.</p>
+<div class="credits"><span class="amt">500</span><span class="lab">credits on sign-up<small>Official Partner benefit for OpenVerse '26 teams</small></span></div>
 <div class="steps">
 <div class="step"><span class="n">01</span><strong>Open Adaption Labs</strong><small>Use the link below so your sign-up is tracked.</small></div>
 <div class="step"><span class="n">02</span><strong>Create your account</strong><small>Register with the same email as your CampusCode account.</small></div>
